@@ -4,6 +4,9 @@ export const CURSOS = new Set([
   "conhecimentos",
   "fundamental-1-ano",
   "ms-pss-2026-analista",
+  "bcb-2026-auditor-gerais",
+  "bcb-2026-auditor-dados",
+  "bcb-2026-auditor-seguranca",
 ]);
 
 export function resolverCurso(req, res, next) {
