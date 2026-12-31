@@ -14,7 +14,7 @@ export class ErroProgresso extends Error {}
 const MAX_AULAS = 2000;
 const MAX_ID = 120;
 const CURSO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ID_AULA = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:\d+\.\d+\.\d+(?:-p\d+)?|\d+\.[rd]\d+)$/;
+const ID_AULA = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:\d+\.\d+\.\d+(?:-p\d+)?|\d+\.[ird]\d+)$/;
 const FOLGA_FUTURO = 24 * 60 * 60_000;
 
 const objeto = (v) => v && typeof v === "object" && !Array.isArray(v);
