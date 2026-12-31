@@ -1,0 +1,22 @@
+// Acesso ao Firestore pelo SDK de administrador (firebase-admin).
+import { applicationDefault, cert, getApps, initializeApp } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
+
+function conectar() {
+  if (!getApps().length) {
+    const { FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY } = process.env;
+    initializeApp({
+      projectId: FIREBASE_PROJECT_ID,
+      credential: FIREBASE_PRIVATE_KEY
+        ? cert({
+            projectId: FIREBASE_PROJECT_ID,
+            clientEmail: FIREBASE_CLIENT_EMAIL,
+            privateKey: FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
+          })
+        : applicationDefault(),
+    });
+  }
+  return getFirestore();
+}
+
+export const db = conectar();
